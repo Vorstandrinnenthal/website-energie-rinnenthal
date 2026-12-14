@@ -271,6 +271,12 @@ docs/
 
 ## Changelog
 
+### 2026-12-14 – Wärmepreis + Einsparungen entfernt (Preis noch offen)
+- „Warum Nahwärme“: Block „Aktuelle Kalkulation“ (13,8 / 12,5 ct/kWh, 35 €/Monat) ersetzt durch neutralen Hinweis „Wärmepreis wird final kalkuliert“ + Link Präsentation MV
+- FAQ „Was kostet…“ (HTML + JSON-LD) neutral formuliert
+- Blog MV 14.12.: Preisangaben und Einsparsumme (155.762 €) entfernt, Abschnitt „Wärmepreis und Angebote“ → „Angebote und Heizhaus“
+- Regel: Wärmepreis/Einsparungen/Angebotsstände NICHT auf der Website – Details nur in den Folien
+
 ### 2026-12-14 – Sense-Check (Abgleich Drive/Mails) + Mitgliederversammlung
 - Mitglieder 95 → 93 (Mitgliederliste Stand 29.11.2026): Hero-Zähler (ohne „+“), Mitglied werden, Über uns, Text
 - Zeitplan: „mit 95 Gründungsmitgliedern“ neutral formuliert; Phase 3 → „Okt 2025 – Dez 2026: Förderung, Genehmigungen & Angebote“; Baubeginn Q3/Q4 2026 → Q1 2027
