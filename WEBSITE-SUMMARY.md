@@ -271,6 +271,16 @@ docs/
 
 ## Changelog
 
+### 2026-12-14 – Sense-Check (Abgleich Drive/Mails) + Mitgliederversammlung
+- Mitglieder 95 → 93 (Mitgliederliste Stand 29.11.2026): Hero-Zähler (ohne „+“), Mitglied werden, Über uns, Text
+- Zeitplan: „mit 95 Gründungsmitgliedern“ neutral formuliert; Phase 3 → „Okt 2025 – Dez 2026: Förderung, Genehmigungen & Angebote“; Baubeginn Q3/Q4 2026 → Q1 2027
+- FAQ „Wann beginnt der Bau“ (HTML + JSON-LD) → Q1 2027; News-Karte März 2026: Baubeginn-Satz entfernt
+- Wärmepreis: Kostendiagramm + Beispielrechnung (5–7 ct/kWh) ersetzt durch „Aktuelle Kalkulation“ (13,8 / 12,5 ct/kWh brutto + 35 €/Monat Grundgebühr, Quelle MV 14.12.2026); FAQ „Was kostet…“ (HTML + JSON-LD) angepasst. JS `drawCostChart` bleibt (bricht ab, wenn Canvas fehlt)
+- Trassenplan getauscht: Plan 25-10-22 (CD) → Plan 26-12-04 (KS) Markierung Projektgebiet
+- Beitrittserklärung getauscht: Drive-Version (ohne Hinweis „Gründungsversammlung“)
+- Neue Veranstaltung „Mitgliederversammlung 14.12.2026“: Präsentation (PPTX, v3 final, „Spricht:“-Vermerke entfernt) + Fragebogen Eigenleistung (PDF) unter `docs/veranstaltungen/mv-2026-12-14/`
+- Neuer Blogbeitrag `#news-2026-12` „Mitgliederversammlung im Dezember: Wir sind auf Kurs“ (Liste, Detailseite, Startseiten-Teaser), gegliedert nach Agenda der MV
+
 ### 2026-10-10 – News/Blog-Seite mit eigenem Menüpunkt
 - Neue Page `#news` (Blog-Liste) + Detailseite `#news-2026-10`
 - Navbar + Footer: Eintrag „News“
