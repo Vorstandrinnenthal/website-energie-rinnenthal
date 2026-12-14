@@ -271,6 +271,10 @@ docs/
 
 ## Changelog
 
+### 2026-12-14 – Folie „Öl vs. Nahwärme“ eingebunden, Ehrenamtsstunden entfernt
+- „Warum Nahwärme“ → Block „Was kostet die Nahwärme?“: Folie 6 der MV-Präsentation als Bild (`docs/veranstaltungen/mv-2026-12-14/folie-waermekosten-oel-vs-nahwaerme.jpg`, 1600×900, aus PDF gerendert) – von Simon freigegeben
+- Blog MV: Ehrenamtsstunden (1.235 h) entfernt, nur noch Dank an die Ehrenamtlichen
+
 ### 2026-12-14 – Wärmepreis + Einsparungen entfernt (Preis noch offen)
 - „Warum Nahwärme“: Block „Aktuelle Kalkulation“ (13,8 / 12,5 ct/kWh, 35 €/Monat) ersetzt durch neutralen Hinweis „Wärmepreis wird final kalkuliert“ + Link Präsentation MV
 - FAQ „Was kostet…“ (HTML + JSON-LD) neutral formuliert
