@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf · Energie Rinnenthal eG – Neues Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,50;1,9..144,300..800,50&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --paper-2:#EEF6EA; --card:#FFFFFF;
+  --ink:#24352A; --ink-2:#5A6B5E; --forest:#3F8A52; --forest-2:#2E7D45; --moss:#8DBA78; --mint:#E3F1DC;
+  --ember:#E0692E; --ember-2:#F0915A; --ember-soft:#FCE3D3;
+  --line:rgba(46,125,69,.16); --line-2:rgba(46,125,69,.07);
+  --display:'Fraunces',Georgia,serif; --body:'Instrument Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --r:18px; --max:1180px;
+}
+[data-theme=dark]{
+  --paper:#121712; --paper-2:#192019; --card:#1C241C;
+  --ink:#ECE6DA; --ink-2:#AFB8A8; --forest:#9CC48A; --forest-2:#B5D6A3; --moss:#7C9A69;
+  --ember:#F07A3E; --ember-2:#F59A62; --ember-soft:#4A2A1A;
+  --line:rgba(236,230,218,.14); --line-2:rgba(236,230,218,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:0;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme=dark] body::before{mix-blend-mode:screen;opacity:.25}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* Entwurfs-Hinweis */
+.draft{background:var(--mint);color:var(--forest-2);text-align:center;padding:9px 16px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+.draft b{color:var(--ember);font-weight:500}
+
+/* Navigation */
+header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;height:72px}.header-cta{white-space:nowrap;padding:11px 18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:10px;background:#fff;padding:3px}
+.brand span{font-family:var(--display);font-size:1.15rem;font-weight:600;line-height:1.05;font-variation-settings:"opsz" 30}
+.brand small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--ink-2);font-weight:400;text-transform:uppercase}
+.nav-links{display:flex;gap:4px;margin-left:auto;list-style:none}
+.nav-links a{white-space:nowrap;text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:99px;color:var(--ink-2);transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--line-2)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;text-decoration:none;padding:13px 22px;border-radius:99px;border:1.5px solid var(--forest-2);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s;cursor:pointer;background:none;color:var(--ink);font-family:var(--body)}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--forest-2);border-color:var(--forest-2);color:#fff}
+.btn.ember{background:var(--ember);border-color:var(--ember);color:#fff}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.burger{display:none}
+
+/* Hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 85% 40%,#E6F3DF 0%,transparent 70%),linear-gradient(180deg,#F5FAF2,#FFFFFF)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--forest-2)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 0 var(--ember);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(214,95,39,.55)}70%{box-shadow:0 0 0 12px rgba(214,95,39,0)}100%{box-shadow:0 0 0 0 rgba(214,95,39,0)}}
+h1{font-family:var(--display);font-weight:500;color:var(--ink);font-size:clamp(2.9rem,6.4vw,5.6rem);line-height:.98;letter-spacing:-.025em;margin:22px 0 26px;font-variation-settings:"opsz" 144,"SOFT" 50}
+h1 em{font-style:italic;color:var(--ember);font-weight:350}
+h1 .line{display:block;overflow:hidden;padding:.06em 0 .1em;margin:-.06em 0 -.1em}
+h1 .line>span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .line:nth-child(2)>span{animation-delay:.12s}h1 .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:33em;opacity:0;animation:fade .9s .5s forwards}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;opacity:0;animation:fade .9s .65s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Wärmenetz-SVG */
+.netz{position:relative;aspect-ratio:1/1;width:100%;opacity:0;animation:fade 1.2s .3s forwards}
+.netz svg{width:100%;height:100%;overflow:visible}
+.netz .street{stroke:var(--line);stroke-width:14;fill:none;stroke-linecap:round}
+.netz .pipe{stroke:var(--ink);stroke-opacity:.22;stroke-width:3;fill:none;stroke-linecap:round}
+.netz .flow{stroke:var(--ember);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:6 22;animation:flow 1.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+.netz .house{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+.netz .house.on{fill:var(--ember-soft);stroke:var(--ember)}
+.netz .hh{fill:var(--forest-2)}
+.netz .label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;fill:var(--ink-2);text-transform:uppercase}
+.netz-tag{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+.netz-tag b{font-family:var(--display);font-size:1.6rem;font-weight:500;display:block;line-height:1}
+.netz-tag.t1{left:-4%;bottom:12%}.netz-tag.t2{right:-2%;top:8%}
+
+/* Status-Ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--forest-2);color:#fff}
+.ticker-track{display:inline-flex;gap:48px;padding:14px 0;animation:tick 38s linear infinite}
+.ticker span{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:14px}
+.ticker span::before{content:"";width:6px;height:6px;border-radius:50%;background:#FFC08F}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Sektionen */
+section{padding:110px 0}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:56px;align-items:start}
+.sec-head .num{font-family:var(--mono);font-size:.78rem;color:var(--ember);letter-spacing:.1em;padding-top:14px;border-top:1.5px solid var(--ember)}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(2.1rem,4vw,3.4rem);line-height:1.03;letter-spacing:-.02em;font-variation-settings:"opsz" 120,"SOFT" 50}
+h2 em{font-style:italic;color:var(--forest-2)}
+.sec-head p{color:var(--ink-2);max-width:40em;margin-top:16px;font-size:1.05rem}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Kennzahlen */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:34px 26px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1;display:block;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.fact b sup{font-size:.4em;color:var(--ember);margin-left:4px;vertical-align:super}
+.fact span{color:var(--ink-2);font-size:.92rem;display:block;margin-top:10px}
+
+/* Fortschritt – Pipeline */
+.pipeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:10px}
+.pipeline::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:var(--line);border-radius:4px}
+.pipeline .fill{position:absolute;left:0;top:27px;height:4px;width:0;background:linear-gradient(90deg,var(--forest-2),var(--ember));border-radius:4px;transition:width 2.2s cubic-bezier(.2,.8,.2,1)}
+.pipeline.in .fill{width:79%}
+.stage{position:relative;padding:0 18px 0 0}
+.stage .node{width:58px;height:58px;border-radius:50%;background:var(--paper);border:2px solid var(--line);display:grid;place-items:center;position:relative;z-index:1;font-family:var(--mono);font-size:.8rem;transition:all .5s}
+.stage.done .node{background:var(--forest-2);border-color:var(--forest-2);color:var(--paper)}
+.stage.now .node{border-color:var(--ember);color:var(--ember);box-shadow:0 0 0 8px color-mix(in srgb,var(--ember) 15%,transparent)}
+.stage .when{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--ink-2);margin:22px 0 6px;text-transform:uppercase}
+.stage h3{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.15;margin-bottom:8px}
+.stage p{font-size:.92rem;color:var(--ink-2)}
+.stage.now .when{color:var(--ember)}
+
+/* Gewerke */
+.gewerke{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;margin-top:70px;padding-top:44px;border-top:1px dashed var(--line)}
+.bar-row{display:grid;grid-template-columns:1fr 96px;gap:6px 14px;align-items:center}
+.bar-row .t{font-size:.95rem;font-weight:500}
+.bar-row .v{font-family:var(--mono);font-size:.78rem;text-align:right;color:var(--ink-2)}
+.bar{grid-column:1/-1;height:8px;background:var(--line-2);border-radius:8px;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:8px;background:var(--forest-2);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.bar i.prev{background:var(--moss);opacity:.35}
+.gewerke.in .bar i{width:var(--w)}
+
+/* News – editorial */
+.news{display:grid;grid-template-columns:1.35fr 1fr;gap:28px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px;text-decoration:none;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.story:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(0,0,0,.45)}
+.story .meta{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.story .tag{background:var(--ember-soft);color:var(--ember);padding:4px 10px;border-radius:99px}
+[data-theme=dark] .story .tag{color:var(--ember-2)}
+.story h3{font-family:var(--display);font-weight:450;font-size:1.55rem;line-height:1.12;letter-spacing:-.01em;margin-bottom:12px;font-variation-settings:"opsz" 72}
+.story p{color:var(--ink-2);font-size:.98rem}
+.story .more{margin-top:auto;padding-top:22px;font-weight:600;font-size:.92rem;display:flex;gap:8px;align-items:center}
+.story.feature{background:linear-gradient(150deg,#4C9B5F,#2E7D45);color:#F4EFE6;border:0;position:relative;overflow:hidden;min-height:460px}
+[data-theme=dark] .story.feature{background:#223A27}
+.story.feature h3{font-size:clamp(1.9rem,3vw,2.6rem)}
+.story.feature p{color:rgba(244,239,230,.78)}
+.story.feature .tag{background:var(--ember);color:#fff}
+.story.feature .bigdate{position:absolute;right:-10px;bottom:-40px;font-family:var(--display);font-size:15rem;line-height:1;font-weight:300;font-style:italic;color:rgba(244,239,230,.07);pointer-events:none}
+.news-side{display:grid;gap:28px}
+
+/* Preis */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card)}
+.price-a,.price-b{padding:48px 44px}
+.price-b{background:var(--paper-2);border-left:1px solid var(--line)}
+.price-fig{display:flex;align-items:baseline;gap:18px;margin:16px 0 4px;flex-wrap:wrap}
+.price-fig .old{font-family:var(--display);font-size:2.6rem;color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ember);font-weight:300}
+.price-fig .new{font-family:var(--display);font-size:clamp(3.8rem,7vw,5.6rem);font-weight:400;line-height:1;letter-spacing:-.03em;color:var(--ember)}
+.price-fig .unit{font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
+.price ul{list-style:none;margin-top:26px;display:grid;gap:12px}
+.price li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.98rem}
+.price li svg{margin-top:4px}
+.deadline{margin-top:28px;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;border:1.5px dashed var(--ember);background:color-mix(in srgb,var(--ember) 6%,transparent)}
+.deadline b{font-family:var(--display);font-size:1.7rem;font-weight:500;color:var(--ember);line-height:1}
+
+/* Folie */
+.folie{background:var(--paper-2);border:1px solid var(--line);border-radius:24px;padding:22px 22px 18px;margin:0}
+.folie-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 6px 16px;color:var(--forest-2)}
+.folie img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 20px 50px -30px rgba(46,125,69,.45)}
+.folie figcaption{font-size:.9rem;color:var(--ink-2);padding:14px 6px 0}
+.folie figcaption a{color:var(--forest-2);font-weight:600;text-decoration:none}
+/* Vorteile */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.benefit{padding:34px 26px 34px 0;border-right:1px solid var(--line);margin-right:26px}
+.benefit:last-child{border-right:0;margin-right:0}
+.benefit svg{width:42px;height:42px;stroke:var(--forest-2);margin-bottom:22px}
+.benefit h3{font-family:var(--display);font-weight:500;font-size:1.32rem;margin-bottom:8px}
+.benefit p{color:var(--ink-2);font-size:.95rem}
+
+/* Beitritt */
+.join{background:linear-gradient(160deg,#EAF5E4,#DCEFD3);color:var(--ink);border-radius:32px;padding:80px 64px;position:relative;overflow:hidden}
+[data-theme=dark] .join{background:#0B0F0B;border:1px solid var(--line)}
+.join h2{color:var(--ink)}.join h2 em{color:var(--ember)}
+.join .sec-head p{color:var(--ink-2)}
+.join .sec-head .num{color:var(--ember);border-color:var(--ember)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;counter-reset:s}
+.step{border-top:1px solid var(--line);padding-top:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--display);font-style:italic;font-size:3.4rem;font-weight:300;line-height:1;color:var(--ember);display:block;margin-bottom:14px}
+.step::after{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:var(--ember);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.steps.in .step::after{width:100%}
+.steps.in .step:nth-child(2)::after{transition-delay:.25s}.steps.in .step:nth-child(3)::after{transition-delay:.5s}.steps.in .step:nth-child(4)::after{transition-delay:.75s}.steps.in .step:nth-child(5)::after{transition-delay:1s}
+.step h3{font-family:var(--body);font-size:1.02rem;font-weight:600;margin-bottom:8px}
+.step p{font-size:.9rem;color:var(--ink-2)}
+.join-cta{display:flex;gap:14px;margin-top:52px;flex-wrap:wrap;align-items:center}
+.join .btn{border-color:var(--forest-2);color:var(--forest-2)}
+.join .btn.ember{border-color:var(--ember);color:#fff}
+.join-glow{position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.8),transparent 65%);pointer-events:none}
+
+/* Menschen */
+.people{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.pcard h3{margin-bottom:18px;color:var(--ember)}
+.pcard ul{list-style:none}
+.pcard li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:.98rem}
+.pcard li:last-child{border-bottom:0}
+.pcard li span{color:var(--ink-2);font-size:.85rem}
+.chart-box{position:relative;height:210px}
+.hours{font-family:var(--display);font-size:3rem;line-height:1;font-weight:400;letter-spacing:-.02em}
+
+/* Dokumente */
+.doc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.doc-tabs button{font-family:var(--body);font-weight:500;font-size:.9rem;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink-2);cursor:pointer;transition:all .2s}
+.doc-tabs button.on{background:var(--forest-2);color:#fff;border-color:var(--forest-2)}
+.docs{border-top:1px solid var(--line)}
+.doc{display:grid;grid-template-columns:70px 1fr auto 30px;gap:18px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s,padding .3s}
+.doc:hover{background:var(--line-2);padding-left:14px}
+.doc .type{font-family:var(--mono);font-size:.7rem;padding:4px 8px;border-radius:6px;border:1px solid var(--line);text-align:center;color:var(--ink-2)}
+.doc .n{font-weight:500}
+.doc .c{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+.doc .go{transition:transform .25s}.doc:hover .go{transform:translateX(4px);color:var(--ember)}
+.doc.hide{display:none}
+.doc.new .n::after{content:"NEU";font-family:var(--mono);font-size:.62rem;margin-left:10px;padding:2px 6px;border-radius:4px;background:var(--ember);color:#fff;vertical-align:2px}
+
+/* Footer */
+footer{background:#EEF6EA;color:var(--ink);border-top:1px solid var(--line);padding:80px 0 34px;margin-top:40px}
+[data-theme=dark] footer{background:#0B0F0B;border-top:1px solid var(--line)}
+.foot-big{font-family:var(--display);font-size:clamp(2.4rem,6vw,5rem);line-height:1;letter-spacing:-.02em;font-weight:300;margin-bottom:56px}
+.foot-big em{color:var(--ember)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-top:34px;border-top:1px solid var(--line);font-size:.92rem}
+.foot-grid h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--forest-2);margin-bottom:14px;font-weight:500}
+.foot-grid a{display:block;text-decoration:none;padding:3px 0;opacity:.85}.foot-grid a:hover{opacity:1;color:var(--ember)}
+.foot-bottom{margin-top:46px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;opacity:.55;letter-spacing:.05em;flex-wrap:wrap;gap:10px}
+
+/* Responsive */
+@media (max-width:1120px){
+  .nav-links{display:none}.burger{display:grid;margin-left:auto}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--paper);padding:14px 22px 22px;border-bottom:1px solid var(--line)}
+  .hero-grid{grid-template-columns:1fr}.netz{max-width:520px;margin:0 auto}
+  .sec-head{grid-template-columns:1fr;gap:16px}
+  .facts{grid-template-columns:1fr 1fr}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .pipeline{grid-template-columns:1fr;gap:28px}.pipeline::before,.pipeline .fill{display:none}
+  .stage{display:grid;grid-template-columns:58px 1fr;gap:0 18px}.stage .when{margin-top:4px}.stage>div{grid-column:2}
+  .gewerke,.news,.price,.people{grid-template-columns:1fr}.price-b{border-left:0;border-top:1px solid var(--line)}
+  .benefits{grid-template-columns:1fr 1fr}.benefit:nth-child(2){border-right:0;margin-right:0}
+  .steps{grid-template-columns:1fr 1fr}.join{padding:56px 28px;border-radius:24px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}.wrap{padding:0 20px}section{padding:76px 0}
+  .header-cta{display:none}.benefits,.steps{grid-template-columns:1fr}.benefit{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
+  .price-a,.price-b{padding:34px 24px}.doc{grid-template-columns:54px 1fr 20px}.doc .c{display:none}
+  .netz-tag.t1{left:0}.netz-tag.t2{right:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .line>span,.lede,.hero-cta,.netz{transform:none;opacity:1}}
+@media print{.draft,header.nav,.ticker,.icon-btn,body::before{display:none}section{padding:30px 0}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="draft"><b>ENTWURF</b> · Neues Design für energie-rinnenthal.de · nicht live · Inhalte Stand 14.12.2026</div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="data:image/png;base64,__LOGO__" alt="Logo Energie Rinnenthal eG"><span>Energie Rinnenthal<small>Bürgerenergie · eG</small></span></a>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#projekt">Projekt</a></li>
+      <li><a href="#aktuelles">Aktuelles</a></li>
+      <li><a href="#warum">Warum Nahwärme</a></li>
+      <li><a href="#mitmachen">Mitglied werden</a></li>
+      <li><a href="#menschen">Über uns</a></li>
+      <li><a href="#dokumente">Dokumente</a></li>
+    </ul>
+    <button class="icon-btn" id="theme" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="icon-btn" onclick="window.print()" aria-label="Drucken / PDF" title="Drucken / PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    <button class="icon-btn burger" id="burger" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="btn solid header-cta" href="#mitmachen">Mitglied werden</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow mono"><span class="dot"></span>Stand Dezember 2026 · Baubeginn Q1 2027</div>
+      <h1><span class="line"><span>Wärme aus</span></span><span class="line"><span>dem Dorf.</span></span><span class="line"><span><em>Für</em> das Dorf.</span></span></h1>
+      <p class="lede">Die Energie Rinnenthal eG baut ein Nahwärmenetz mit regionalen Hackschnitzeln – genossenschaftlich, nicht gewinnorientiert und getragen von 93 Mitgliedern aus Rinnenthal bei Friedberg.</p>
+      <div class="hero-cta"><a class="btn ember" href="#mitmachen">Jetzt Mitglied werden <span class="arr">→</span></a><a class="btn" href="#projekt">Wo wir stehen</a></div>
+    </div>
+    <div class="netz" aria-label="Schematische Darstellung des Wärmenetzes: Heizhaus im Norden, Leitungen zu den Häusern im Ort">
+      <svg viewBox="0 0 500 500" role="img">
+        <title>Wärmenetz Rinnenthal (schematisch)</title>
+        <g class="streets">
+          <path class="street" d="M250 40 C250 120 245 170 240 230 S200 330 120 380"/>
+          <path class="street" d="M240 230 C300 240 360 230 450 260"/>
+          <path class="street" d="M240 230 C200 220 130 200 60 215"/>
+          <path class="street" d="M235 290 C270 330 300 380 310 460"/>
+        </g>
+        <g id="pipes">
+          <path class="pipe" d="M250 58 C250 120 245 170 240 230"/>
+          <path class="pipe" d="M240 230 C200 280 170 330 120 380"/>
+          <path class="pipe" d="M240 230 C300 240 360 230 440 258"/>
+          <path class="pipe" d="M240 230 C200 220 130 200 70 214"/>
+          <path class="pipe" d="M238 270 C270 330 300 380 308 450"/>
+          <path class="pipe" d="M248 150 C290 150 320 140 350 120"/>
+          <path class="pipe" d="M245 175 C210 170 180 150 160 130"/>
+        </g>
+        <g>
+          <path class="flow" d="M250 58 C250 120 245 170 240 230"/>
+          <path class="flow" d="M240 230 C200 280 170 330 120 380" style="animation-delay:-.4s"/>
+          <path class="flow" d="M240 230 C300 240 360 230 440 258" style="animation-delay:-.8s"/>
+          <path class="flow" d="M240 230 C200 220 130 200 70 214" style="animation-delay:-1.1s"/>
+          <path class="flow" d="M238 270 C270 330 300 380 308 450" style="animation-delay:-.2s"/>
+          <path class="flow" d="M248 150 C290 150 320 140 350 120" style="animation-delay:-.6s"/>
+          <path class="flow" d="M245 175 C210 170 180 150 160 130" style="animation-delay:-1.3s"/>
+        </g>
+        <g id="houses"></g>
+        <rect class="hh" x="236" y="30" width="28" height="22" rx="3"/>
+        <path d="M244 30 v-10 h5 v10" fill="var(--ember)"/>
+        <text class="label" x="272" y="44">Heizhaus · 990 kW</text>
+        <text class="label" x="330" y="480">Schema · nicht maßstäblich</text>
+      </svg>
+      <div class="netz-tag t1"><span class="mono" style="color:var(--ink-2)">Pufferspeicher</span><b>40.000 l</b></div>
+      <div class="netz-tag t2"><span class="mono" style="color:var(--ink-2)">Mitglieder</span><b>93</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
+  <span>Alle Angebote liegen vor</span><span>Bürgschaft der Stadt Friedberg: 1,2 Mio. €</span><span>Gestattungsvertrag fixiert</span><span>Förderbescheid jederzeit erwartet</span><span>Fragebogen Eigenleistung bis 24.12.</span><span>Baubeginn Q1 2027</span>
+</div></div>
+
+<!-- PROJEKT -->
+<section id="projekt">
+  <div class="wrap">
+    <div class="facts reveal">
+      <div class="fact"><b>93</b><span>Mitglieder in der Genossenschaft</span></div>
+      <div class="fact"><b>990<sup>kW</sup></b><span>Hackschnitzelkessel im Heizhaus</span></div>
+      <div class="fact"><b>40<sup>%</sup></b><span>Förderung (BEW) beantragt</span></div>
+      <div class="fact"><b>Q1<sup>2027</sup></b><span>geplanter Baubeginn</span></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:110px">
+      <div class="num">01 — Projekt</div>
+      <div><h2>Von der Idee zum <em>Netz</em>.</h2><p>Seit der Gründung im April 2025 arbeiten Vorstand, Aufsichtsrat und Fachbereiche ehrenamtlich daran, Rinnenthal mit Wärme aus der Region zu versorgen.</p></div>
+    </div>
+    <div class="pipeline reveal" id="pipeline">
+      <div class="fill"></div>
+      <div class="stage done"><div class="node">✓</div><div><p class="when">April 2025</p><h3>Gründung</h3><p>Gründungsversammlung, Besetzung der Gremien.</p></div></div>
+      <div class="stage done"><div class="node">✓</div><div><p class="when">Juni – Okt 2025</p><h3>Planung &amp; Prüfung</h3><p>Businessplan, Gründungsprüfung, Trassenplanung.</p></div></div>
+      <div class="stage done"><div class="node">✓</div><div><p class="when">Okt 2025 – Jun 2026</p><h3>Grundstück &amp; Förderung</h3><p>Grundstückskauf, Förderantrag, Angebote eingeholt.</p></div></div>
+      <div class="stage now"><div class="node">●</div><div><p class="when">Jetzt</p><h3>Genehmigungen &amp; Vergabe</h3><p>Bürgschaft und Gestattungsvertrag gesichert, Förderbescheid erwartet.</p></div></div>
+      <div class="stage"><div class="node">05</div><div><p class="when">Q1 2027</p><h3>Baubeginn</h3><p>Tiefbau, Leitungen, Heizzentrale.</p></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AKTUELLES -->
+<section id="aktuelles" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="num">02 — Aktuelles</div><div><h2>Neues aus dem <em>Projekt</em>.</h2><p>Was hinter den Kulissen passiert – verständlich und ohne Fachchinesisch.</p></div></div>
+    <div class="news">
+      <a class="story feature reveal" href="#">
+        <div class="meta"><span class="tag mono">Mitgliederversammlung</span><span class="mono" style="opacity:.7">14.12.2026</span></div>
+        <h3>Mitgliederversammlung im Dezember: Wir sind auf Kurs.</h3>
+        <p>Alle Angebote liegen vor, Bürgschaft und Gestattungsvertrag sind gesichert – und mit dem Förderbescheid rechnen wir jederzeit. Jetzt sind die Mitglieder gefragt: Bitte den Fragebogen Eigenleistung bis 24.12. abgeben.</p>
+        <span class="more">Beitrag lesen →</span>
+        <span class="bigdate" aria-hidden="true">Dez</span>
+      </a>
+      <div class="news-side">
+        <a class="story reveal" href="#"><div class="meta"><span class="tag mono">Projektfortschritt</span><span class="mono" style="color:var(--ink-2)">Okt 2026</span></div><h3>Auf dem Weg zum Netz: Gestattung, Trassierung und nächste Schritte</h3><p>Abstimmungen mit Bauamt, Fachplanung und Genehmigungsbehörden.</p><span class="more">Beitrag lesen →</span></a>
+        <a class="story reveal" href="#"><div class="meta"><span class="tag mono">Generalversammlung</span><span class="mono" style="color:var(--ink-2)">Jun 2026</span></div><h3>2. Generalversammlung: Jahresabschluss festgestellt, Vorstand entlastet</h3><p>Präsentation, Protokoll und Prüfbericht stehen bei den Dokumenten bereit.</p><span class="more">Zu den Dokumenten →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREIS -->
+<section id="warum">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="num">03 — Warum Nahwärme</div><div><h2>Gute Gründe für <em>Wärme aus dem Dorf</em>.</h2><p>Nicht gewinnorientiert, unabhängig von Ölmarkt und CO₂-Preis – und über die Preise entscheiden die Mitglieder selbst.</p></div></div>
+    <figure class="folie reveal">
+      <div class="folie-head"><span class="mono">Wärmekosten: Hackschnitzel-Nahwärme vs. Ölheizung</span><span class="mono" style="color:var(--ink-2)">Folie aus der Mitgliederversammlung · 14.12.2026</span></div>
+      <img src="data:image/jpeg;base64,__FOLIE__" alt="Folie: Wärmekosten je kWh für ein Einfamilienhaus – Ölheizung im Vergleich zur Nahwärme, Prognose bis 2035" width="1600" height="900">
+      <figcaption>Prognose auf Basis der aktuellen Kalkulation. Über die Preise entscheiden die Mitglieder. <a href="#dokumente">Ganze Präsentation →</a></figcaption>
+    </figure>
+    <div class="benefits reveal" style="margin-top:70px">
+      <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg><h3>Heizkörper bleiben</h3><p>Eine kompakte Übergabestation im Keller ersetzt den Kessel.</p></div>
+      <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M12 22V12"/><path d="M12 12c0-5 3-8 8-9-1 5-4 8-8 9z"/><path d="M12 15c0-4-2-6-7-7 0 4 3 7 7 7z"/></svg><h3>Holz aus der Region</h3><p>Hackschnitzel aus Restholz – CO₂-neutral, kurze Wege.</p></div>
+      <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M14 20c0-2.6 1.3-5 4-5s4 2 4 5"/></svg><h3>In Bürgerhand</h3><p>Nicht gewinnorientiert, die Mitglieder entscheiden.</p></div>
+      <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><h3>Rundum versorgt</h3><p>Kein Öltank, kein Schornsteinfeger, keine Wartung im Haus.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MITMACHEN -->
+<section id="mitmachen" style="padding-top:20px">
+  <div class="wrap">
+    <div class="join reveal">
+      <div class="join-glow"></div>
+      <div class="sec-head" style="position:relative"><div class="num">04 — Mitglied werden</div><div><h2>In fünf Schritten <em>angeschlossen</em>.</h2><p>Ein nachträglicher Beitritt ist möglich, wenn der Anschluss technisch machbar und wirtschaftlich tragfähig ist. Wir prüfen das für jedes Haus individuell.</p></div></div>
+      <div class="steps" id="steps">
+        <div class="step"><h3>Kontakt aufnehmen</h3><p>Kurze Mail an den Vorstand – wir prüfen Ihren Standort.</p></div>
+        <div class="step"><h3>Erhebungsbogen</h3><p>Wärmebedarf, Heizungstyp, Leitungswege erfassen.</p></div>
+        <div class="step"><h3>Beitrittserklärung</h3><p>Ausfüllen, einreichen – nach Zusage sind Sie Mitglied.</p></div>
+        <div class="step"><h3>Geschäftsanteil</h3><p>Einzahlen nach Annahme des Beitritts.</p></div>
+        <div class="step"><h3>Liefervertrag</h3><p>LLV unterschreiben und Förderung beantragen.</p></div>
+      </div>
+      <div class="join-cta"><a class="btn ember" href="mailto:vorstand@energie-rinnenthal.de">vorstand@energie-rinnenthal.de <span class="arr">→</span></a><span class="mono" style="opacity:.6">Antwort in der Regel innerhalb von 2 Werktagen</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENSCHEN -->
+<section id="menschen">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="num">05 — Über uns</div><div><h2>Ehrenamtlich. <em>Aus Rinnenthal.</em></h2><p>Die Genossenschaft gehört ihren Mitgliedern. Geplant und gebaut wird mit der Firma Enerpipe, unterstützt von der Stadt Friedberg.</p></div></div>
+    <div class="people">
+      <div class="pcard reveal"><h3 class="mono">Vorstand</h3><ul><li>Dr. Jochen Schneider<span>Vorstand</span></li><li>Christian Treffler<span>Vorstand</span></li><li>Simon Pletschacher<span>Vorstand</span></li></ul></div>
+      <div class="pcard reveal"><h3 class="mono">Aufsichtsrat</h3><ul><li>Matthias Stegmeir<span>Vorsitz</span></li><li>Manfred Bradl<span>stv. Vorsitz</span></li><li>Roland Eichmann<span>Mitglied</span></li><li>Josef Fischer<span>Mitglied</span></li><li>Dominik Kreitmair<span>Mitglied</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOKUMENTE -->
+<section id="dokumente" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="num">06 — Dokumente</div><div><h2>Alles zum <em>Nachlesen</em>.</h2></div></div>
+    <div class="doc-tabs" role="tablist">
+      <button class="on" data-f="all">Alle</button><button data-f="v">Veranstaltungen</button><button data-f="g">Genossenschaft</button><button data-f="n">Nahwärmenetz</button><button data-f="i">Infobriefe</button>
+    </div>
+    <div class="docs reveal">
+      <a class="doc new" data-c="v" href="#"><span class="type">PDF</span><span class="n">Präsentation Mitgliederversammlung</span><span class="c">14.12.2026</span><span class="go">→</span></a>
+      <a class="doc new" data-c="v" href="#"><span class="type">PDF</span><span class="n">Fragebogen Eigenleistung</span><span class="c">bis 24.12.2026</span><span class="go">→</span></a>
+      <a class="doc" data-c="n" href="#"><span class="type">PDF</span><span class="n">Trassenplan – Verlauf des Nahwärmenetzes</span><span class="c">Stand 04.12.2026</span><span class="go">→</span></a>
+      <a class="doc" data-c="v" href="#"><span class="type">PDF</span><span class="n">Protokoll 2. Generalversammlung</span><span class="c">12.06.2026</span><span class="go">→</span></a>
+      <a class="doc" data-c="g" href="#"><span class="type">DOCX</span><span class="n">Beitrittserklärung</span><span class="c">Genossenschaft</span><span class="go">→</span></a>
+      <a class="doc" data-c="g" href="#"><span class="type">PDF</span><span class="n">Satzung der Energie Rinnenthal eG</span><span class="c">Genossenschaft</span><span class="go">→</span></a>
+      <a class="doc" data-c="n" href="#"><span class="type">PDF</span><span class="n">Fragen und Antworten zur Nahwärme</span><span class="c">Nahwärmenetz</span><span class="go">→</span></a>
+      <a class="doc" data-c="i" href="#"><span class="type">PDF</span><span class="n">Infobrief Dezember 2025</span><span class="c">Infobrief</span><span class="go">→</span></a>
+    </div>
+    <p class="mono" style="color:var(--ink-2);margin-top:18px">Auszug · im Live-System alle 18 Dokumente</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-big">Gemeinsam warm.<br><em>Seit 2025.</em></p>
+    <div class="foot-grid">
+      <div><h4>Energie Rinnenthal eG</h4><p>Aretinstraße 25<br>86316 Friedberg<br><a href="mailto:vorstand@energie-rinnenthal.de">vorstand@energie-rinnenthal.de</a></p></div>
+      <div><h4>Projekt</h4><a href="#projekt">Fortschritt</a><a href="#aktuelles">Aktuelles</a><a href="#warum">Warum Nahwärme</a></div>
+      <div><h4>Mitmachen</h4><a href="#mitmachen">Mitglied werden</a><a href="#dokumente">Dokumente</a><a href="#menschen">Über uns</a></div>
+      <div><h4>Rechtliches</h4><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">FAQ</a></div>
+    </div>
+    <div class="foot-bottom"><span>GnR 1753 · Amtsgericht Augsburg</span><span>© 2025–2026 Energie Rinnenthal eG</span></div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+// Theme
+const root=document.documentElement;
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';};
+// Menü
+document.getElementById('burger').onclick=()=>document.getElementById('navlinks').classList.toggle('open');
+// Sticky-Nav Rand + aktiver Link
+const nav=document.querySelector('header.nav'),links=[...document.querySelectorAll('.nav-links a')];
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>10);let cur='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));},{passive:true});
+// Ticker verdoppeln
+const t=document.getElementById('ticker');t.innerHTML+=t.innerHTML;
+// Häuser im Netz
+const H=[[262,95],[228,110],[268,130],[262,175],[222,190],[200,236],[160,200],[120,218],[90,200],[285,248],[330,228],[370,250],[410,240],[430,272],[210,290],[180,330],[150,345],[205,345],[130,395],[100,372],[258,320],[282,355],[318,380],[290,410],[325,430],[300,465],[330,110],[362,130],[340,148],[170,118],[150,140],[185,150],[395,268],[60,230],[350,262],[236,262]];
+const g=document.getElementById('houses');
+H.forEach(([x,y],i)=>{const on=i%9!==4;g.insertAdjacentHTML('beforeend',`<path class="house ${on?'on':''}" d="M${x-7} ${y+6}v-8l7-6 7 6v8z" style="opacity:0;animation:fade .5s ${0.6+i*0.035}s forwards"/>`)});
+// Reveal (progressive enhancement: ohne JS ist alles sichtbar)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.reveal,#steps').forEach(el=>io.observe(el));
+// Dokument-Filter
+document.querySelectorAll('.doc-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.doc-tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.doc').forEach(d=>d.classList.toggle('hide',b.dataset.f!=='all'&&d.dataset.c!==b.dataset.f));});
+</script>
+</body>
+</html>

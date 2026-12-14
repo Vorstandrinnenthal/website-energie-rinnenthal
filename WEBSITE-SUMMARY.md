@@ -271,6 +271,16 @@ docs/
 
 ## Changelog
 
+### 2026-12-14 – RELAUNCH: Neues Design live
+- Komplett neues Design („Dorf trifft Ingenieurplan“): Weiß/Hellgrün, Akzent Orange, Schriften Fraunces / Instrument Sans / IBM Plex Mono (lokal in `fonts/`, keine Google-Verbindung)
+- Eine Seite mit Abschnitten: Hero mit animiertem Wärmenetz, Status-Laufband, Kennzahlen (93 Mitglieder, 990 kW, 40 %, Q1 2027), Fortschritts-Pipeline, Aktuelles + Archiv, Warum Nahwärme (So funktioniert's, Folie Öl vs. Nahwärme, 6 Vorteile), Mitglied werden (5 Schritte), Über uns (Vorstand, Aufsichtsrat, Fachbereiche lt. MV-Folie), Dokumente (20, mit Filter), FAQ (12), Kontakt
+- Unterseiten per `:target`: `#news-2026-12`, `#news-2026-10`, `#impressum`, `#datenschutz`
+- Alte Anker werden umgeleitet: `#startseite`→`#top`, `#warum-nahwaerme`→`#warum`, `#mitglied-werden`→`#mitmachen`, `#ueber-uns`→`#menschen`, `#news`→`#aktuelles`
+- Datenschutz: Schriftarten-Namen aktualisiert
+- Entfernt: alte Preiskarten, CO₂-Prognose, alte Arbeitsgruppe, „Gründungskonditionen“, Lade-Animation/0-Zähler
+- Quellen für künftige Änderungen: `_redesign/template.html` + `_redesign/build_full.py` (Build zieht Inhalte aus der alten index.html → nach Relaunch index.html direkt bearbeiten)
+- ACHTUNG: `publish_news.py` (energie-blog) schreibt noch ins alte Seitenformat und muss vor dem nächsten Blog-Publish angepasst werden
+
 ### 2026-12-14 – Folie „Öl vs. Nahwärme“ eingebunden, Ehrenamtsstunden entfernt
 - „Warum Nahwärme“ → Block „Was kostet die Nahwärme?“: Folie 6 der MV-Präsentation als Bild (`docs/veranstaltungen/mv-2026-12-14/folie-waermekosten-oel-vs-nahwaerme.jpg`, 1600×900, aus PDF gerendert) – von Simon freigegeben
 - Blog MV: Ehrenamtsstunden (1.235 h) entfernt, nur noch Dank an die Ehrenamtlichen
